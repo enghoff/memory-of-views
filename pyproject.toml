@@ -1,0 +1,65 @@
+# The memory of views. Python 3.12. The pins are the versions the tests passed with; requirements.txt lists the same
+# pins with each package's licence.
+
+[project]
+name = "memory-of-views"
+version = "0.1.0rc1"
+description = "Remembers what one ordinary camera saw and says whether a thing is still at its place, hidden there, or gone."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "scikit-learn==1.9.1",
+    "pillow==13.0.0",
+    "torch==2.14.1",
+    "torchvision==0.29.1",
+    "opencv-python-headless==5.0.0.93",
+    "requests==2.34.2",
+    "huggingface_hub==2.4.0",
+    "transformers==5.22.1",
+]
+
+[project.optional-dependencies]
+# Only the row builders (experiments/): MultiScan's geometry, and the extraction's tables and compiled loops.
+rows = ["open3d==0.20.0", "pandas==3.1.1", "numba==0.68.0"]
+test = ["pytest==9.1.1"]
+lint = ["ruff==0.17.6"]
+# The models' own code is installed from its repositories at pinned commits; see requirements.txt.
+
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["percept", "percept.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: a test that takes more than a few seconds; deselect with -m \"not slow\"",
+    "gpu: runs real models on a CUDA card; skipped where there is none",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+# Kept as the code's style: single-letter names follow the papers' notation (E741), small lambdas are named where
+# they are used (E731), and a few short statements share a line (E702).
+ignore = ["E702", "E731", "E741"]
+
+[tool.ruff.lint.per-file-ignores]
+# Their code is kept as it ran when the recorded results were built, so their few unused names stay. In message.py,
+# prev_ids is set on the loop's first pass before it is ever read.
+"experiments/fresh_rows/ms_frames.py" = ["F401", "F841"]
+"experiments/fresh_rows/ms_meta.py" = ["E401"]
+"experiments/store_seen_models.py" = ["F401"]
+"experiments/support_real.py" = ["F841"]
+"percept/system/message.py" = ["F821", "F841"]
+"percept/views/run.py" = ["F401"]

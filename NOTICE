@@ -1,0 +1,43 @@
+The memory of views
+Copyright 2026 Sigurd Enghoff
+
+Licensed under the Apache License, Version 2.0 (LICENSE). This repository contains code only. It ships no dataset, row, label, frame, store, mask or model weight.
+
+Datasets
+- Aria Digital Twin (Meta). Used under Meta's licence. The rows, labels, frames and anything else derived from
+  the dataset may not be distributed without Meta's written permission; none is included. The code that rebuilds
+  rows from a user's own licensed copy is included (docs/rebuilding-rows.md).
+- MultiScan (CC BY-NC 4.0). Read only from the user's own copy; nothing derived from it is included.
+
+Models downloaded by the user, not included
+- SAM 3 (Meta), the store's writer: weights and code under the SAM License (gated; accepted by the user).
+- SAM 2.1 (Meta): Apache-2.0.
+- DINOv2 ViT-B/14 with registers (Meta): Apache-2.0.
+- MapAnything (Meta), the Apache-licensed checkpoint: Apache-2.0.
+- Depth Anything V2 Metric-Indoor-Large: weights under CC BY-NC 4.0 (non-commercial). It is the default one-view
+  depth, used for the one-view comparator and to lift a place from one view.
+- MASt3R (NAVER), only if its option (off by default) is used: CC BY-NC-SA 4.0, and its checkpoint under its
+  training sets' terms.
+
+Models the row builders (experiments/) download, not the system
+- Depth Anything 3, the nested giant-large 1.1 checkpoint (depth-anything/DA3NESTED-GIANT-LARGE-1.1): weights under
+  CC BY-NC 4.0 (non-commercial); its code Apache-2.0.
+- SegFormer-B5 trained on ADE20K (nvidia/segformer-b5-finetuned-ade-640-640): NVIDIA's licence for SegFormer,
+  research and evaluation only (non-commercial).
+- Depth Anything V2 Large, the relative model (depth-anything/Depth-Anything-V2-Large-hf, in
+  experiments/support_real_depth.py, beside Metric-Indoor-Large above): weights under CC BY-NC 4.0 (non-commercial).
+- MapAnything's non-commercial checkpoint (facebook/map-anything), only when experiments/revisit_geometry_g2_gpu.py is
+  run with --ckpt nc (the Apache checkpoint is the default): weights under CC BY-NC 4.0 (non-commercial).
+- DINO ViT-B/8 (facebookresearch/dino, torch.hub, in experiments/store_seen_models.py): Apache-2.0.
+
+Behaviour restated from other projects, to match their models' inputs (written for this repository; no source file
+copied)
+- percept/views/twoview.py restates MapAnything's image-size mapping for its 518-pixel resolution set (the table
+  MA_518, from mapanything/utils/image.py at commit 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9) and its
+  resize-then-centre-crop as an affine map of pixel coordinates. MapAnything: Copyright Meta Platforms, Inc. and
+  affiliates, Apache License 2.0.
+- percept/views/twoview.py's mast3r_frame restates, as the same kind of map, the resize-and-crop arithmetic of
+  DUSt3R's image loader (load_images), which MASt3R uses; it is used only by the MASt3R option, off by default.
+  DUSt3R and MASt3R: Copyright NAVER Corp., CC BY-NC-SA 4.0.
+
+Python packages are listed in requirements.txt with their licences.

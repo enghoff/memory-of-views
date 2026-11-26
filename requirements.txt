@@ -1,0 +1,30 @@
+# The memory of views: Python 3.12. Versions are those the tests passed with; licences from each package's
+# metadata (checked 24 November 2026).
+#
+#   uv venv --python 3.12 .venv
+#   uv pip install -r requirements.txt
+#
+# torch from PyPI is the CPU build on Windows and the CUDA build on Linux; the models need a CUDA card.
+numpy==2.5.4                      # BSD-3-Clause
+scipy==1.18.1                     # BSD-3-Clause
+scikit-learn==1.9.1               # BSD-3-Clause
+pillow==13.0.0                    # MIT-CMU
+torch==2.14.1                     # BSD-style (PyTorch's LICENSE); its metadata also names Apache-2.0 parts
+torchvision==0.29.1               # BSD-3-Clause
+opencv-python-headless==5.0.0.93  # Apache-2.0
+requests==2.34.2                  # Apache-2.0: MultiScan's reader
+huggingface_hub==2.4.0            # Apache-2.0
+transformers==5.22.1              # Apache-2.0: Depth Anything V2's loader
+pytest==9.1.1                     # MIT
+# Only the row builders (experiments/): MultiScan's geometry, and the ADT extraction's tables and compiled loops.
+open3d==0.20.0                    # MIT
+pandas==3.1.1                     # BSD-3-Clause
+numba==0.68.0                     # BSD-2-Clause
+# The models' code, installed from their repositories at the commits the results were read with (card only):
+#   uv pip install "sam-2 @ git+https://github.com/facebookresearch/sam2@2b90b9f5ceec907a1c18123530e92e794ad901a4"   # Apache-2.0
+#   SAM 3, github.com/facebookresearch/sam3 at f1647e8d (SAM License): install it, or set PERCEPT_SAM3_SRC to a checkout
+#   MapAnything, github.com/facebookresearch/map-anything at 3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9 (Apache-2.0):
+#     an editable install of a checkout at that commit (README, Install), since the two-view model checks it
+#   projectaria-tools (Apache-2.0): only the ADT extraction (experiments/), the version ADT's own tools require
+# Optional and off by default -- MASt3R's pose across a break (CC BY-NC-SA 4.0):
+#   github.com/naver/mast3r at f5209afc300cec36239a7ac992263f36847bbba0
