@@ -1,9 +1,10 @@
 # The memory of views
 
-**First public release, 26 November 2026.** The configuration this repository runs by default was frozen
-and then read once on three held-out sets; what it scored, including where it failed, is below. The full account
--- the measurement, the related work, the system, its development and held-out results and its limits -- is the
-report that goes with this repository, [docs/report.md](docs/report.md).
+**Second release, 30 November 2026: the report's final edition, adding a limited check in a home kitchen; the code
+is unchanged since the first public release of 26 November 2026.** The configuration this repository runs by default
+was frozen and then read once on three held-out sets; what it scored, including where it failed, is below. The full
+account -- the measurement, the related work, the system, its development and held-out results, its limits and the
+home check -- is the report that goes with this repository, [docs/report.md](docs/report.md).
 
 Built to work from one ordinary camera's video, with no depth sensor, odometry or other input, the memory of views
 remembers the things it saw and answers two questions about a thing shown to it: *where did I last see it*, and *is it still at the place I remember, hidden
